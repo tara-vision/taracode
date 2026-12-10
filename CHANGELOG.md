@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The boards gain Qwen4-35B-A3B, the first import on them (an `hf://` import of a single-file Q4_K_M, run on
+  taraengine 0.6.0-rc.1, a pre-release and the first engine that loads Qwen4): 31 of 33 on the NVIDIA RTX 5090
+  (32 GB) at 216 tokens/s, third on that board, and 30 of 33 on the Apple M4 Max (48 GB) at 75 tokens/s, second
+  there; both rows are marked as outside the catalog. The scoreboard, the root README and the evals README show them.
+
 ## [3.5.2] - 2026-11-28
 
 ### Changed
