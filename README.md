@@ -47,30 +47,32 @@
 
 ## The scoreboard
 
-Which local model can actually do DevOps work? Nine models on an NVIDIA RTX 5090 (32 GB), the eight of
-taraengine's catalog and NVIDIA's Nemotron 3.5 Bolt through a published catalog override, and the eight catalog
-models on an Apple M4 Max (48 GB), measured on 2026-10-31 on corpus version 2 with taracode 3.5.0 on taraengine
-0.5.0; 33 offline tasks each, on taracode's own loop. The top five on each:
+Which local model can actually do DevOps work? Ten models on an NVIDIA RTX 5090 (32 GB), the eight of taraengine's
+catalog, NVIDIA's Nemotron 3.5 Bolt through a published catalog override and Qwen's Qwen4-35B-A3B as an import, and
+nine on an Apple M4 Max (48 GB), the eight catalog models and Qwen4-35B-A3B; all on corpus version 2, 33 offline
+tasks each, on taracode's own loop. The catalog rows and Bolt's were measured on 2026-10-31 with taracode 3.5.0 on
+taraengine 0.5.0, the Qwen4 rows on 2026-12-10 with taracode 3.5.2 on taraengine 0.6.0-rc.1 (a pre-release, the
+first engine that loads Qwen4). The top five on each:
 
 On one NVIDIA RTX 5090 (32 GB):
 
-| #   | Model                                          | Pass rate | Tokens/s | VRAM     |
-|-----|------------------------------------------------|-----------|----------|----------|
-| 1   | `qwen3.8:27b`                                  | 100%      | 129      | 21.4 GiB |
-| 2   | `glm-4.7-flash`                                | 97%       | 222      | 18.4 GiB |
-| 3   | `qwen3.6:35b`                                  | 94%       | 395      | 21.7 GiB |
-| 4   | `nemotron-3.5-bolt:74b` (outside the catalog)  | 91%       | 328      | 24.9 GiB |
-| 5   | `gemma4:31b`                                   | 91%       | 175      | 22.4 GiB |
+| #   | Model                                         | Pass rate | Tokens/s | VRAM     |
+|-----|-----------------------------------------------|-----------|----------|----------|
+| 1   | `qwen3.8:27b`                                 | 100%      | 129      | 21.4 GiB |
+| 2   | `glm-4.7-flash`                               | 97%       | 222      | 18.4 GiB |
+| 3   | `Qwen4-35B-A3B-Q4_K_M` (outside the catalog)  | 94%       | 216      | 22.2 GiB |
+| 4   | `qwen3.6:35b`                                 | 94%       | 395      | 21.7 GiB |
+| 5   | `nemotron-3.5-bolt:74b` (outside the catalog) | 91%       | 328      | 24.9 GiB |
 
 On one Apple M4 Max (48 GB):
 
-| #   | Model           | Pass rate | Tokens/s | Memory     |
-|-----|-----------------|-----------|----------|------------|
-| 1   | `glm-4.7-flash` | 94%       | 49       | ~17.8 GiB  |
-| 2   | `gemma4:31b`    | 91%       | 42       | ~21.6 GiB  |
-| 3   | `qwen3.8:27b`   | 91%       | 39       | ~22.0 GiB  |
-| 4   | `gemma4:12b`    | 88%       | 87       | ~8.6 GiB   |
-| 5   | `qwen3.6:35b`   | 85%       | 124      | ~21.2 GiB  |
+| #   | Model                                        | Pass rate | Tokens/s | Memory    |
+|-----|----------------------------------------------|-----------|----------|-----------|
+| 1   | `glm-4.7-flash`                              | 94%       | 49       | ~17.8 GiB |
+| 2   | `Qwen4-35B-A3B-Q4_K_M` (outside the catalog) | 91%       | 75       | ~22.4 GiB |
+| 3   | `gemma4:31b`                                 | 91%       | 42       | ~21.6 GiB |
+| 4   | `qwen3.8:27b`                                | 91%       | 39       | ~22.0 GiB |
+| 5   | `gemma4:12b`                                 | 88%       | 87       | ~8.6 GiB  |
 
 One run per row, ranked by pass rate, then mean score, then tokens per second. A model moves by up to four tasks between two runs
 of the same board (one task is about 3 points of pass rate; the RTX 5090 board was run twice on 2026-10-31 to
