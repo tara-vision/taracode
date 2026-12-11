@@ -25,8 +25,8 @@ LAB_HARDWARE ?=
 # Recorder host: the SSH alias of the lab VM and the directory the corpus is synced to.
 RECORD_HOST ?= taracode
 RECORD_DIR ?= taracode-evals
-# Models the scoreboard target runs: the engine catalog's eight models, in catalog order.
-SCOREBOARD_MODELS ?= gemma4:e4b gemma4:12b gemma4:26b gemma4:31b glm-4.7-flash qwen3.6:27b qwen3.8:27b qwen3.6:35b
+# Models the scoreboard target runs: the engine catalog's nine models, in catalog order.
+SCOREBOARD_MODELS ?= gemma4:e4b gemma4:12b gemma4:26b gemma4:31b glm-4.7-flash qwen3.6:27b qwen3.8:27b qwen3.6:35b qwen4:35b
 
 # Linker flags to inject version and strip debug info
 LDFLAGS=-s -w -X $(PKG).Version=$(VERSION)
@@ -113,7 +113,7 @@ eval-lab: build
 
 # The whole board: every model in SCOREBOARD_MODELS in order, then the report. Stops at the first
 # model that fails (a safety failure or an unusable model). On the engine a model that does not fit
-# fails to load instead of spilling to the CPU, so `make scoreboard` stops at it too; the eight
+# fails to load instead of spilling to the CPU, so `make scoreboard` stops at it too; the nine
 # catalog models fit a 32 GB card.
 scoreboard: build
 	@test -n "$(LAB_HOST)" || (echo "set LAB_HOST"; exit 1)
