@@ -13,6 +13,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (32 GB) at 216 tokens/s, third on that board, and 30 of 33 on the Apple M4 Max (48 GB) at 75 tokens/s, second
   there; both rows are marked as outside the catalog. The scoreboard, the root README and the evals README show them.
 
+### Security
+- Built with Go 1.27.5, which fixes four standard-library advisories govulncheck finds reachable from taracode's
+  HTTP and JSON client paths: GO-2026-7049 (`net/http`: an HTTP/2 connection through an HTTPS proxy pooled under
+  the target's authority), GO-2026-7051 (`net/http`: CPU use in IDNA processing), GO-2026-7052
+  (`net/http/httputil`: CPU use in `ReverseProxy` with many trailers) and GO-2026-7038 (`encoding/json`: memory
+  held by unused decoding errors).
+- `golang.org/x/net` 0.64.0, with the same HTTP/2 and IDNA fixes (GO-2026-7051, GO-2026-7052); `golang.org/x/sys`,
+  `golang.org/x/term` and `golang.org/x/text` move one minor version with it.
+
 ## [3.5.2] - 2026-11-28
 
 ### Changed
