@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The boards settle on the nine models of taraengine's catalog. `qwen4:35b`, the catalog's new Qwen4-35B-A3B (the
+  official ggml-org Q4_K_M in three parts, with its multi-token-prediction draft, run on taraengine 0.7.0-rc.1, a
+  pre-release and the first engine that pulls a model published in parts), passed 30 of 33 on the NVIDIA RTX 5090
+  (32 GB) at 327 tokens/s, fourth on that board, and 29 of 33 on the Apple M4 Max (48 GB) at 108 tokens/s, fifth
+  there. Its rows replace the import rows of 2026-12-10. `make scoreboard` runs the nine. The scoreboard, the root
+  README and the evals README show the new boards.
+
+### Removed
+- `nemotron-3.5-bolt:74b` leaves the RTX 5090 board, and its two published overrides leave `docs/evals/overrides/`:
+  no row from outside the catalog is on the boards now. The rows and the overrides stay readable at the `v3.5.3` tag;
+  `--override` and the board's marks for rows from outside the catalog work as before.
+
 ## [3.5.3] - 2026-12-11
 
 ### Changed
