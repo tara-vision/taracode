@@ -8,6 +8,11 @@ updates:
     groups:
       go-deps:
         patterns: ["*"]
+    ignore:
+      # Deprecated module paths (2026-11-30): their last tags only add the deprecation notice, and lipgloss
+      # v1.1.1 lacks the table fixes of the commit glamour requires. Moving to charm.land/.../v2 is a change of its own.
+      - dependency-name: "github.com/charmbracelet/glamour"
+      - dependency-name: "github.com/charmbracelet/lipgloss"
   - package-ecosystem: github-actions
     directory: /
     schedule:
