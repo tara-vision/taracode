@@ -107,8 +107,8 @@ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 github.com/subosito/gotenv v1.6.0 h1:9NlTDc1FTs4qu0DDq7AEtTPNw6SVm7uBMsUCUjABIf8=
 github.com/subosito/gotenv v1.6.0/go.mod h1:Dk4QP5c2W3ibzajGcXpNraDfq2IrhjMIvMSWPKKo0FU=
-github.com/tara-vision/taraengine v0.5.1 h1:+oIf4J3BCAVQ65CqispuLb8K2Ih+Xm7xtTNcOKynwys=
-github.com/tara-vision/taraengine v0.5.1/go.mod h1:hzxdX8tTK2cV8jaHPD7ukenM4l3vRtbqAp/1m4Osuv8=
+github.com/tara-vision/taraengine v0.6.1 h1:XMCXpI4qP4G+E9w/784bz8U7UleiHeHSn2DOTEL/Gso=
+github.com/tara-vision/taraengine v0.6.1/go.mod h1:FXrK/3ueiEDSOztWte8AtVRB534flvs0xlUb4TzTlkM=
 github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e h1:JVG44RsyaB9T2KIHavMF/ppJZNG9ZpyihvCd0w101no=
 github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e/go.mod h1:RbqR21r5mrJuqunuUZ/Dhy/avygyECGrLceyNeo4LiM=
 github.com/yuin/goldmark v1.7.17 h1:p36OVWwRb246iHxA/U4p8OPEpOTESm4n+g+8t0EE5uA=
