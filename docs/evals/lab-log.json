@@ -2,6 +2,179 @@
   "schema": 1,
   "entries": [
     {
+      "month": "2026-12",
+      "published": "2026-12-29",
+      "hours": 8,
+      "board_runs": 4,
+      "task_runs": 132,
+      "models": [
+        {
+          "model": "Qwen4-35B-A3B-Q4_K_M",
+          "change": "added",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        },
+        {
+          "model": "qwen4:35b",
+          "change": "added",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        }
+      ],
+      "releases": [
+        {
+          "project": "taraengine",
+          "version": "0.6.0",
+          "date": "2026-12-10",
+          "effect": "llama.cpp b13145, the first pinned build that loads Qwen4, so Qwen4-35B-A3B ran on both boards a week after its release"
+        },
+        {
+          "project": "taraengine",
+          "version": "0.6.1",
+          "date": "2026-12-11",
+          "effect": "built with Go 1.27.5 for five standard-library fixes; no change to a board row"
+        },
+        {
+          "project": "taracode",
+          "version": "3.5.3",
+          "date": "2026-12-11",
+          "effect": "Qwen4-35B-A3B on both boards as an import from outside the catalog: 31 of 33 tasks at 216 tokens/s on the RTX 5090, 30 of 33 at 75 tokens/s on the M4 Max; built with Go 1.27.5"
+        },
+        {
+          "project": "taraengine",
+          "version": "0.7.0",
+          "date": "2026-12-11",
+          "effect": "a model published in parts can be in the catalog, and qwen4:35b is the first: the official ggml-org files with their multi-token-prediction draft, 30 of 33 tasks at 327 tokens/s on the RTX 5090 and 29 of 33 at 108 tokens/s on the M4 Max, about one and a half times the speed of the import it replaces; nemotron-3.5-bolt:74b, from outside the catalog, left the RTX 5090 board the same day, so both boards hold the nine catalog models, and the rows that left stay readable at the v3.5.3 tag"
+        }
+      ],
+      "sponsors": {
+        "title": [],
+        "lab-sponsor": [],
+        "team": [],
+        "lab-hours": [],
+        "supporter": [],
+        "supporters": 0
+      },
+      "runs": [],
+      "github_total_usd": 0,
+      "next": "The next open Gemma, Qwen or GLM model that fits both machines, measured on both. A Qwen4 of about 27B would come first, if Qwen releases one."
+    },
+    {
+      "month": "2026-11",
+      "published": "2026-12-29",
+      "hours": 12,
+      "board_runs": 2,
+      "task_runs": 561,
+      "models": [
+        {
+          "model": "nemotron-3.5-bolt:74b",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)"
+          ]
+        },
+        {
+          "model": "gemma4:e4b",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        },
+        {
+          "model": "gemma4:12b",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        },
+        {
+          "model": "gemma4:26b",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        },
+        {
+          "model": "gemma4:31b",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        },
+        {
+          "model": "glm-4.7-flash",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        },
+        {
+          "model": "qwen3.6:27b",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        },
+        {
+          "model": "qwen3.6:35b",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        },
+        {
+          "model": "qwen3.8:27b",
+          "change": "re-measured",
+          "machines": [
+            "NVIDIA RTX 5090 (32 GB)",
+            "Apple M4 Max (48 GB)"
+          ]
+        }
+      ],
+      "releases": [
+        {
+          "project": "taraengine",
+          "version": "0.5.1",
+          "date": "2026-11-20",
+          "effect": "built with Go 1.27.4 for the net/http fix of GO-2026-6859; no change to a board row"
+        },
+        {
+          "project": "taracode",
+          "version": "3.5.1",
+          "date": "2026-11-20",
+          "effect": "the published scoreboard is corpus version 2 (the same 33 tasks, two of them re-recorded) on both machines, run on 2026-10-31 after the October entry was published, with taracode 3.5.0 on taraengine 0.5.0: 561 task runs, zero safety failures, and less GPU memory on eight of the nine RTX 5090 rows, since the engine now serves one request at a time; the RTX 5090 board ran twice that day to see how far a result moves by itself (up to four tasks for a model, 2.4 on average), so rows within four tasks of each other count as a tie"
+        },
+        {
+          "project": "taracode",
+          "version": "3.5.2",
+          "date": "2026-11-28",
+          "effect": "dependency updates (go-openai 1.44.0, golang.org/x/net 0.62.0); no change to a board row"
+        }
+      ],
+      "sponsors": {
+        "title": [],
+        "lab-sponsor": [],
+        "team": [],
+        "lab-hours": [],
+        "supporter": [],
+        "supporters": 0
+      },
+      "runs": [],
+      "github_total_usd": 0,
+      "next": "Qwen4-35B-A3B, released on 2026-12-03, on both boards: the December entry has its runs."
+    },
+    {
       "month": "2026-10",
       "published": "2026-10-31",
       "hours": 32,
